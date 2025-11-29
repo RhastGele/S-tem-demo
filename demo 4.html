@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="tr" class="transition-colors duration-300">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SİTEM - Akıllı Site Yönetimi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: 'class' }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+    
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+      .font-brand { font-family: 'Righteous', cursive; }
+      .hide-scrollbar::-webkit-scrollbar { display: none; }
+      
+      .fade-in { animation: fadein 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+      @keyframes fadein { from { opacity: 0; transform: translateY(10px);} to { opacity: 1; transform: translateY(0);} }
+      
+      /* Login Screen Animation */
+      .slide-up { animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+      @keyframes slideUp { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-100%); opacity: 0; visibility: hidden; } }
+
+      .pulse-green::before { content: ''; position: absolute; z-index: 0; left: 50%; top: 50%; width: 100%; height: 100%; background: rgba(34,197,94,0.3); border-radius: 9999px; transform: translate(-50%, -50%); animation: pulse-ring 2s infinite; pointer-events: none; }
+      @keyframes pulse-ring { 0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.8; } 100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; } }
+      .pulse-red { animation: pulseRed 1s infinite; }
+      @keyframes pulseRed { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+      .voice-wave { display: flex; gap: 4px; align-items: center; height: 30px; }
+      .voice-bar { width: 4px; background: white; border-radius: 2px; animation: sound 0.5s infinite ease-in-out; }
+      @keyframes sound { 0% { height: 4px; } 50% { height: 100%; } 100% { height: 4px; } }
+      .voice-bar:nth-child(1) { animation-duration: 0.4s; } .voice-bar:nth-child(2) { animation-duration: 0.5s; } .voice-bar:nth-child(3) { animation-duration: 0.35s; }
+      .float-xp { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); color: #16a34a; font-weight: bold; font-size: 1.2rem; animation: floatUp 1s forwards; pointer-events: none; opacity: 0; }
+      @keyframes floatUp { 0% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -40px); } }
+      .confetti { position: fixed; width: 10px; height: 10px; background-color: #f00; animation: fall linear forwards; z-index: 100; pointer-events: none; }
+      @keyframes fall { to { transform: translateY(100vh) rotate(720deg); } }
+      .flow-pipe { background: linear-gradient(90deg, #3b82f6 0%, #f97316 100%); background-size: 200% 100%; animation: heatTransfer 3s infinite linear; }
+      @keyframes heatTransfer { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+      .dirty-pipe { background: repeating-linear-gradient(45deg, #ef4444, #ef4444 10px, #b91c1c 10px, #b91c1c 20px); animation: flowDirty 20s linear infinite; }
+      @keyframes flowDirty { from { background-position: 0 0; } to { background-position: 0 100px; } }
+    </style>
+  </head>
+  <body class="text-gray-800 dark:text-gray-100 bg-[#f0fdf4] dark:bg-gray-900 min-h-screen flex flex-col transition-colors duration-300">
+    
+    <div id="login-screen" class="fixed inset-0 z-[200] bg-gradient-to-br from-green-50 to-teal-100 dark:from-gray-900 dark:to-gray-800 flex flex-col items-center justify-center p-6 transition-all duration-500">
+        <div class="w-full max-w-sm">
+            <div class="text-center mb-10">
+                <div class="w-20 h-20 bg-gradient-to-tr from-green-500 to-teal-400 rounded-2xl flex items-center justify-center text-white shadow-xl mx-auto mb-4 animate-bounce">
+                    <i class="fa-solid fa-leaf text-4xl"></i>
+                </div>
+                <h1 class="text-4xl text-green-800 dark:text-green-400 font-brand tracking-wide">SİTEM</h1>
+                <p class="text-gray-500 dark:text-gray-400 mt-2">Geleceğin Akıllı Yaşam Alanı</p>
+            </div>
+            
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-xl space-y-5">
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 mb-1 ml-1">E-POSTA</label>
+                    <div class="flex items-center bg-gray-50 dark:bg-gray-700 rounded-xl px-4 py-3 border border-gray-200 dark:border-gray-600 focus-within:border-green-500 focus-within:ring-2 focus-within:ring-green-100 transition">
+                        <i class="fa-solid fa-envelope text-gray-400 mr-3"></i>
+                        <input type="email" placeholder="ornek@site.com" class="bg-transparent border-none outline-none text-sm w-full dark:text-white" value="efe@sitem.com">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 mb-1 ml-1">ŞİFRE</label>
+                    <div class="flex items-center bg-gray-50 dark:bg-gray-700 rounded-xl px-4 py-3 border border-gray-200 dark:border-gray-600 focus-within:border-green-500 focus-within:ring-2 focus-within:ring-green-100 transition">
+                        <i class="fa-solid fa-lock text-gray-400 mr-3"></i>
+                        <input type="password" placeholder="••••••" class="bg-transparent border-none outline-none text-sm w-full dark:text-white" value="123456">
+                    </div>
+                </div>
+                <button onclick="performLogin()" id="login-btn" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 rounded-xl shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <span>Giriş Yap</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+            <p class="text-center text-xs text-gray-400 mt-6">Demo Sürüm v1.0 • Ideathon 2025</p>
+        </div>
+    </div>
+
+    <div id="main-app" class="max-w-md mx-auto w-full bg-[#f8faf8] dark:bg-gray-900 min-h-screen relative pb-24 shadow-2xl overflow-hidden transition-colors duration-300 opacity-0">
+      
+        <div id="maintenance-modal" class="fixed inset-0 z-[130] bg-black/90 flex flex-col items-center justify-center hidden backdrop-blur-md fade-in p-6">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-3xl shadow-2xl w-full max-w-sm relative">
+                <button onclick="closeMaintenance()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 dark:hover:text-white"><i class="fa-solid fa-xmark text-2xl"></i></button>
+                <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-4 flex items-center gap-2"><i class="fa-solid fa-screwdriver-wrench text-orange-500"></i> Hızlı Arıza Bildir</h3>
+                <div class="space-y-3">
+                    <div class="text-xs text-gray-500 dark:text-gray-400">Sorun hangi kategoride?</div>
+                    <select id="maint-category" class="w-full p-3 rounded-xl bg-gray-100 dark:bg-gray-700 border-none text-sm dark:text-white focus:ring-2 ring-orange-400 outline-none"><option>Su Tesisatı / Sızıntı</option><option>Elektrik Arızası</option><option>Isıtma / Kombi</option><option>Asansör / Ortak Alan</option><option>Diğer</option></select>
+                    <textarea id="maint-desc" class="w-full p-3 rounded-xl bg-gray-100 dark:bg-gray-700 border-none text-sm h-24 dark:text-white focus:ring-2 ring-orange-400 outline-none" placeholder="Sorunu kısaca açıklayın..."></textarea>
+                    <input type="file" id="maint-file" accept="image/*" class="hidden" onchange="previewImage(this)">
+                    <div id="upload-box" onclick="document.getElementById('maint-file').click()" class="w-full h-32 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl flex flex-col items-center justify-center text-gray-400 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 transition relative overflow-hidden group"><div id="upload-placeholder" class="flex flex-col items-center group-hover:scale-105 transition"><i class="fa-solid fa-camera text-2xl mb-2 text-orange-400"></i><span class="text-xs">Fotoğraf Çek / Yükle</span></div><img id="upload-preview" class="absolute inset-0 w-full h-full object-cover hidden" /><div id="remove-img-btn" onclick="event.stopPropagation(); removeImage();" class="absolute top-2 right-2 bg-red-500 text-white w-6 h-6 rounded-full flex items-center justify-center shadow-md hidden z-10 hover:bg-red-600"><i class="fa-solid fa-xmark text-xs"></i></div></div>
+                </div>
+                <button onclick="submitMaintenance()" class="mt-6 w-full bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold py-3 rounded-xl shadow-lg active:scale-95 transition">Talebi Gönder</button>
+            </div>
+        </div>
+
+        <div id="dwhr-modal" class="fixed inset-0 z-[120] bg-black/90 flex flex-col items-center justify-center hidden backdrop-blur-md fade-in p-4">
+            <div class="bg-gray-900 border border-gray-700 w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl relative">
+                <div class="bg-gray-800 p-4 flex justify-between items-center border-b border-gray-700"><div class="flex items-center gap-2"><i class="fa-solid fa-gears text-green-400"></i><span class="text-white font-bold">Isı Geri Kazanım</span></div><button onclick="closeDwhr()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button></div>
+                <div class="p-6 relative">
+                    <div class="flex justify-between items-center mb-8 relative">
+                        <div class="flex flex-col items-center gap-1 z-10"><span class="text-red-400 text-[10px] font-bold">ATIK SU</span><div class="w-12 h-32 dirty-pipe rounded-lg border-2 border-red-900/50 flex items-center justify-center relative"><i class="fa-solid fa-arrow-down text-white/50 text-2xl animate-bounce"></i></div><span class="text-white font-mono text-lg">38°C</span></div>
+                        <div class="absolute inset-0 flex items-center justify-center"><div class="w-24 h-24 rounded-full border-4 border-dashed border-yellow-500/30 animate-[spin_10s_linear_infinite]"></div><div class="bg-gray-800 px-3 py-1 rounded border border-green-500 text-green-400 text-xs font-bold z-20">Eşanjör</div></div>
+                        <div class="flex flex-col items-center gap-1 z-10"><span class="text-orange-400 text-[10px] font-bold">TEMİZ SU</span><div class="w-12 h-32 flow-pipe rounded-lg border-2 border-orange-900/50 flex flex-col-reverse items-center justify-center relative"><i class="fa-solid fa-arrow-up text-white/80 text-2xl animate-bounce"></i></div><span class="text-orange-400 font-mono text-lg font-bold">24°C</span></div>
+                    </div>
+                    <div class="bg-green-900/20 p-3 rounded-xl border border-green-500/30">
+                        <div class="flex justify-between items-center mb-1"><span class="text-green-400 text-xs font-bold">Anlık Verim</span><span class="text-white text-xs font-mono animate-pulse">%42</span></div>
+                        <div class="w-full h-1.5 bg-gray-700 rounded-full"><div class="h-1.5 bg-green-500 rounded-full" style="width: 42%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="voice-overlay" class="fixed inset-0 z-[110] bg-black/80 flex flex-col items-center justify-center hidden backdrop-blur-sm fade-in">
+            <div class="w-24 h-24 bg-gradient-to-tr from-green-500 to-teal-400 rounded-full flex items-center justify-center shadow-lg shadow-green-500/50 mb-8"><i class="fa-solid fa-microphone text-4xl text-white"></i></div><h2 class="text-white text-2xl font-bold mb-4">SİTEM Asistan</h2><div class="voice-wave"><div class="voice-bar"></div><div class="voice-bar"></div><div class="voice-bar"></div></div><p id="voice-text" class="text-green-300 mt-6 text-lg font-medium text-center px-4">"Dinliyorum..."</p>
+        </div>
+
+        <div id="emergency-modal" class="fixed inset-0 z-[100] bg-red-600 flex flex-col items-center justify-center text-white hidden p-5 text-center">
+            <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center text-red-600 text-5xl mb-6 pulse-red"><i class="fa-solid fa-triangle-exclamation"></i></div><h1 class="text-4xl font-black mb-2">ACİL DURUM!</h1><p class="text-xl font-bold mb-6">SU KAÇAĞI TESPİT EDİLDİ</p><div class="bg-red-800/50 p-4 rounded-xl border border-red-400 mb-8 max-w-xs"><p class="text-sm">Vana otomatik kapatıldı.</p></div><button onclick="closeEmergency()" class="bg-white text-red-600 px-8 py-3 rounded-xl font-bold shadow-lg active:scale-95 transition">Tamam</button>
+        </div>
+
+        <div class="sticky top-0 z-40 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-green-100 dark:border-gray-800 px-5 py-3 flex items-center justify-between transition-colors">
+            <div class="flex items-center gap-2" onclick="switchTab('home')">
+                <div class="w-8 h-8 bg-gradient-to-tr from-green-500 to-teal-400 rounded-lg flex items-center justify-center text-white shadow-lg cursor-pointer"><i class="fa-solid fa-leaf"></i></div>
+                <span class="text-2xl text-green-800 dark:text-green-400 font-brand tracking-wide cursor-pointer">SİTEM</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="triggerEmergency()" class="w-8 h-8 rounded-full bg-red-100 dark:bg-red-900/50 text-red-600 flex items-center justify-center hover:bg-red-600 hover:text-white transition"><i class="fa-solid fa-exclamation"></i></button>
+                <div class="relative group cursor-pointer" onclick="switchTab('profile')">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-9 h-9 rounded-full border-2 border-green-100 dark:border-gray-700 object-cover group-hover:border-green-400 transition">
+                    <div class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-white dark:border-gray-900 rounded-full"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-home" class="fade-in">
+            <div class="bg-gray-900 text-white px-5 py-3 flex justify-between items-center text-xs overflow-x-auto shadow-md">
+                <div class="flex items-center gap-2 pr-4 border-r border-gray-700 shrink-0"><i class="fa-solid fa-square-parking text-green-400 text-lg"></i><div><span class="block text-gray-400 text-[10px]">Otopark</span><span class="font-mono font-bold">4 Boş</span></div></div>
+                <div class="flex items-center gap-2 px-4 border-r border-gray-700 shrink-0"><i class="fa-solid fa-dumbbell text-orange-400 text-lg"></i><div><span class="block text-gray-400 text-[10px]">Spor</span><span class="font-mono font-bold">%80 Dolu</span></div></div>
+                <div class="flex items-center gap-2 pl-4 shrink-0"><i class="fa-solid fa-water text-blue-400 text-lg"></i><div><span class="block text-gray-400 text-[10px]">Havuz</span><span class="font-mono font-bold">26°C</span></div></div>
+            </div>
+
+            <div class="px-5 mt-4">
+                <h2 class="text-lg font-bold text-gray-700 dark:text-gray-200">Merhaba, Efe 👋</h2>
+                <div class="mt-3 bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm border border-green-50 dark:border-gray-700 relative overflow-hidden transition-colors">
+                    <div class="flex justify-between items-end mb-2 relative z-10">
+                        <div><div class="text-xs text-green-600 dark:text-green-400 font-bold uppercase tracking-wider mb-0.5">Seviye</div><div class="text-green-800 dark:text-white font-black text-xl flex items-center gap-2"><i class="fa-solid fa-medal text-yellow-400"></i> Seviye 3</div></div>
+                        <div class="text-right"><div class="text-xs text-gray-400">XP Puanın</div><div class="font-bold text-green-600 dark:text-green-400"><span id="xp-current">340</span>/500</div></div>
+                    </div>
+                    <div class="w-full h-2.5 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden relative z-10"><div id="xp-bar" class="h-full bg-gradient-to-r from-green-400 to-teal-500 w-[68%] transition-all duration-1000 ease-out"></div></div>
+                </div>
+            </div>
+
+            <div class="mx-5 mt-4 bg-gray-900 dark:bg-black text-white p-4 rounded-2xl shadow-lg relative overflow-hidden group border border-transparent dark:border-gray-800">
+                <div class="absolute top-0 right-0 w-20 h-20 bg-green-500 blur-2xl opacity-20 rounded-full group-hover:opacity-30 transition"></div>
+                <div class="flex items-start gap-3 relative z-10">
+                    <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0"><i class="fa-solid fa-robot text-green-400"></i></div>
+                    <div class="flex-1"><div class="text-xs text-green-400 font-bold uppercase mb-1">Akıllı Asistan</div><p id="ai-text" class="text-sm text-gray-200 leading-relaxed">Veriler analiz ediliyor<span class="dots"><span>.</span><span>.</span><span>.</span></span></p><button id="ai-refresh" class="mt-3 text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg transition flex items-center gap-1"><i class="fa-solid fa-rotate"></i> Yeni Tavsiye</button></div>
+                </div>
+            </div>
+
+            <div class="mx-5 mt-4 relative">
+                <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-5 text-white shadow-lg relative overflow-hidden">
+                    <div class="relative z-10 flex items-center justify-between">
+                        <div class="flex items-center gap-4"><div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-2xl pulse-green"><i class="fa-solid fa-fire-flame-simple"></i></div><div><div class="text-green-100 text-xs font-medium uppercase mb-0.5">Atık Isı Geri Kazanım</div><div class="text-2xl font-bold tracking-tight"><span class="countup" data-to="4.5">0</span> TL</div></div></div>
+                        <button onclick="openDwhr()" class="bg-white/20 hover:bg-white/30 text-white text-xs font-bold px-3 py-2 rounded-lg backdrop-blur-md border border-white/30 transition shadow-lg"><i class="fa-solid fa-eye mr-1"></i> İzle</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 px-5 mt-4">
+                <div class="bg-white dark:bg-gray-800 p-3 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition-colors"><div class="flex items-start justify-between mb-2"><div class="w-8 h-8 rounded-lg bg-orange-50 dark:bg-gray-700 text-orange-500 flex items-center justify-center text-sm"><i class="fa-solid fa-bolt"></i></div><span class="text-[10px] bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 px-1.5 py-0.5 rounded font-bold">-12%</span></div><div class="text-gray-500 dark:text-gray-400 text-xs">Elektrik</div><div class="text-gray-800 dark:text-white font-bold text-lg"><span class="countup" data-to="3.2">0</span> kWh</div></div>
+                <div id="bill-card" class="bg-white dark:bg-gray-800 p-3 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 transition-all duration-300"><div class="flex items-start justify-between mb-2"><div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-gray-700 text-blue-500 flex items-center justify-center text-sm"><i class="fa-solid fa-wallet"></i></div></div><div class="text-gray-500 dark:text-gray-400 text-xs">Tahmini Fatura</div><div class="text-gray-800 dark:text-white font-bold text-lg"><span id="bill-amount" class="countup" data-to="580">0</span> TL</div></div>
+            </div>
+
+            <div class="mx-5 mt-4 bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 transition-colors">
+                <div class="flex items-center justify-between mb-3"><div class="flex items-center gap-2"><i class="fa-solid fa-clock text-blue-500"></i><h3 class="font-bold text-gray-700 dark:text-gray-200 text-sm">Akıllı Zamanlayıcı</h3></div><span class="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded font-bold">Aktif</span></div>
+                <div class="relative pl-4 border-l-2 border-gray-200 dark:border-gray-600 space-y-4">
+                    <div class="relative"><div class="absolute -left-[21px] top-1 w-3 h-3 bg-gray-300 rounded-full"></div><div class="text-xs text-gray-400 line-through">19:00 Çamaşır</div><div class="text-[10px] text-red-400">Pik Saat</div></div>
+                    <div class="relative"><div class="absolute -left-[21px] top-1 w-3 h-3 bg-green-500 ring-4 ring-green-100 rounded-full"></div><div class="flex justify-between items-start"><div><div class="text-sm font-bold text-gray-800 dark:text-white">23:30 Çamaşır</div><div class="text-[10px] text-green-500 font-bold">Planlandı</div></div><div class="text-right"><div class="text-xs font-bold text-green-600">+14.50 TL</div></div></div></div>
+                </div>
+            </div>
+
+            <div class="mx-5 mt-4 bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 mb-20 transition-colors">
+                <div class="flex items-center gap-2 mb-3"><i class="fa-solid fa-sliders text-green-600 dark:text-green-400"></i><h3 class="font-bold text-gray-700 dark:text-gray-200 text-sm">Tasarruf Simülatörü</h3></div>
+                <div class="mb-4"><div class="flex justify-between text-xs text-gray-500 dark:text-gray-400 mb-1"><span>Ev Sıcaklığı</span><span id="temp-label" class="font-bold text-green-600 dark:text-green-400">24°C</span></div><input type="range" min="19" max="26" value="24" step="1" id="temp-slider" class="w-full h-2 bg-gray-200 dark:bg-gray-600 rounded-lg appearance-none cursor-pointer accent-green-500"></div>
+                <div class="mt-4"><button id="eco-btn" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2"><i class="fa-solid fa-house-chimney-crack"></i> Evden Çıkıyorum Modu</button><div id="xp-float-container"></div></div>
+            </div>
+        </div>
+
+        <div id="tab-reports" class="hidden fade-in px-5 mt-4">
+            <h2 class="text-lg font-bold text-gray-700 dark:text-gray-200 mb-4">Raporlar</h2>
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 mb-5 transition-colors">
+                <h3 class="text-sm font-bold text-gray-600 dark:text-gray-300 mb-3">Tüketim Analizi</h3>
+                <div class="h-40 relative"><canvas id="myChart"></canvas></div>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden transition-colors">
+                <div class="bg-green-50 dark:bg-gray-700 px-4 py-3 border-b border-green-100 dark:border-gray-600 flex items-center gap-2"><i class="fa-solid fa-trophy text-yellow-500"></i><h3 class="text-sm font-bold text-green-800 dark:text-green-300">Komşu Liderlik Tablosu</h3></div>
+                <div class="p-2">
+                    <table class="w-full text-sm">
+                        <tbody class="divide-y divide-gray-50 dark:divide-gray-700">
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700"><td class="py-3 px-2 w-8 text-center font-bold text-yellow-500">1</td><td class="py-3 px-2"><div class="font-bold text-gray-700 dark:text-gray-200">A*** K.</div><div class="text-[10px] text-gray-400">Daire 14</div></td><td class="py-3 px-2 text-right font-bold text-green-600 dark:text-green-400">940 P</td></tr>
+                            <tr class="bg-green-50/50 dark:bg-green-900/20"><td class="py-3 px-2 w-8 text-center font-bold text-gray-400">2</td><td class="py-3 px-2"><div class="font-bold text-green-700 dark:text-green-400">Siz (Efe)</div><div class="text-[10px] text-green-600 dark:text-green-500">Daire 12</div></td><td class="py-3 px-2 text-right font-bold text-green-600 dark:text-green-400">890 P</td></tr>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700"><td class="py-3 px-2 w-8 text-center font-bold text-orange-400">3</td><td class="py-3 px-2"><div class="font-bold text-gray-700 dark:text-gray-200">M*** T.</div><div class="text-[10px] text-gray-400">Daire 8</div></td><td class="py-3 px-2 text-right font-bold text-gray-500">720 P</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-market" class="hidden fade-in px-5 mt-4 pb-20">
+            <div class="flex items-center justify-between mb-4"><h2 class="text-lg font-bold text-gray-700 dark:text-gray-200">Ödül Dükkanı</h2><div class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-3 py-1 rounded-full text-xs font-bold border border-green-200 dark:border-green-800"><i class="fa-solid fa-coins mr-1"></i> <span id="market-xp">340</span> XP</div></div>
+            <div class="space-y-4">
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center gap-4 transition-colors">
+                    <div class="w-14 h-14 bg-amber-100 dark:bg-amber-900/30 rounded-xl flex items-center justify-center text-2xl text-amber-600"><i class="fa-solid fa-mug-hot"></i></div>
+                    <div class="flex-1"><h3 class="font-bold text-gray-800 dark:text-gray-100">Bedava Kahve</h3><p class="text-[10px] text-gray-500 dark:text-gray-400">Site kafesinde geçerli.</p><div class="flex items-center justify-between mt-2"><span class="text-xs font-bold text-amber-500">500 XP</span><button onclick="buyItem(500, 'Kahve')" class="bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-[10px] font-bold px-3 py-1.5 rounded-lg active:scale-95 transition">Satın Al</button></div></div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center gap-4 transition-colors">
+                    <div class="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center text-2xl text-blue-600"><i class="fa-solid fa-percent"></i></div>
+                    <div class="flex-1"><h3 class="font-bold text-gray-800 dark:text-gray-100">Aidat İndirimi</h3><p class="text-[10px] text-gray-500 dark:text-gray-400">-50 TL Aidat İndirimi.</p><div class="flex items-center justify-between mt-2"><span class="text-xs font-bold text-blue-500">1000 XP</span><button onclick="buyItem(1000, 'İndirim')" class="bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-[10px] font-bold px-3 py-1.5 rounded-lg active:scale-95 transition">Satın Al</button></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-settings" class="hidden fade-in px-5 mt-4">
+            <h2 class="text-lg font-bold text-gray-700 dark:text-gray-200 mb-4">Ayarlar</h2>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 divide-y divide-gray-50 dark:divide-gray-700 transition-colors">
+                <div class="p-4 flex items-center justify-between cursor-pointer" onclick="toggleSwitch('notif-switch')"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-blue-50 dark:bg-gray-700 flex items-center justify-center text-blue-500"><i class="fa-solid fa-bell"></i></div><span class="text-sm font-medium text-gray-700 dark:text-gray-200">Bildirimler</span></div><div id="notif-switch" class="w-10 h-5 bg-green-500 rounded-full relative transition-colors"><div class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full shadow transition-all"></div></div></div>
+                <div class="p-4 flex items-center justify-between cursor-pointer" onclick="toggleDarkMode()"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-purple-50 dark:bg-gray-700 flex items-center justify-center text-purple-500"><i class="fa-solid fa-moon"></i></div><span class="text-sm font-medium text-gray-700 dark:text-gray-200">Karanlık Mod</span></div><div id="dark-switch" class="w-10 h-5 bg-gray-200 dark:bg-green-500 rounded-full relative transition-colors"><div id="dark-circle" class="absolute left-1 top-1 w-3 h-3 bg-white rounded-full shadow transition-all"></div></div></div>
+                <div class="p-4"><button onclick="logout()" class="w-full py-2 text-sm text-red-500 font-medium border border-red-100 dark:border-red-900/30 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition">Çıkış Yap</button></div>
+            </div>
+        </div>
+
+        <div id="tab-profile" class="hidden fade-in px-5 mt-4 pb-20">
+            <div class="flex flex-col items-center mt-6 mb-8">
+                <div class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-green-400 to-teal-500 shadow-lg mb-3">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-full h-full rounded-full border-2 border-white dark:border-gray-900 object-cover">
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Efe</h2>
+                <p class="text-green-600 dark:text-green-400 font-medium text-sm">B Blok, Daire 12</p>
+                <div class="mt-3 flex gap-2"><span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full font-bold">🏆 Seviye 3</span><span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full font-bold">💧 Su Tasarrufu</span></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mb-6">
+                <div class="bg-white dark:bg-gray-800 p-3 rounded-xl shadow-sm text-center border border-gray-100 dark:border-gray-700"><div class="text-2xl font-bold text-green-600">12</div><div class="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wide">Kurtarılan Ağaç</div></div>
+                <div class="bg-white dark:bg-gray-800 p-3 rounded-xl shadow-sm text-center border border-gray-100 dark:border-gray-700"><div class="text-2xl font-bold text-blue-600">450</div><div class="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wide">TL Tasarruf</div></div>
+            </div>
+            <h3 class="text-sm font-bold text-gray-700 dark:text-gray-300 mb-3">Kazanılan Rozetler</h3>
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 flex justify-around">
+                <div class="flex flex-col items-center gap-1"><div class="w-12 h-12 bg-gradient-to-br from-yellow-300 to-yellow-500 rounded-full flex items-center justify-center text-white text-xl shadow-md"><i class="fa-solid fa-bolt"></i></div><span class="text-[10px] font-bold text-gray-600 dark:text-gray-400">Enerji Avcısı</span></div>
+                <div class="flex flex-col items-center gap-1"><div class="w-12 h-12 bg-gradient-to-br from-blue-300 to-blue-500 rounded-full flex items-center justify-center text-white text-xl shadow-md"><i class="fa-solid fa-droplet"></i></div><span class="text-[10px] font-bold text-gray-600 dark:text-gray-400">Su Bekçisi</span></div>
+                <div class="flex flex-col items-center gap-1 opacity-40 grayscale"><div class="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center text-white text-xl border-2 border-dashed border-gray-400"><i class="fa-solid fa-leaf"></i></div><span class="text-[10px] font-bold text-gray-400">Doğa Dostu</span></div>
+            </div>
+            <button onclick="switchTab('home')" class="mt-8 w-full py-3 text-sm text-gray-500 hover:text-green-600 font-medium transition"><i class="fa-solid fa-arrow-left mr-1"></i> Ana Sayfaya Dön</button>
+        </div>
+
+        <div class="fixed bottom-0 left-0 w-full bg-white dark:bg-gray-800 border-t border-gray-100 dark:border-gray-700 px-4 py-2 flex justify-between items-center z-50 pb-safe transition-colors">
+            <button onclick="switchTab('home')" id="btn-home" class="flex flex-col items-center gap-1 text-green-600 w-16 transition"><i class="fa-solid fa-house text-xl"></i><span class="text-[9px] font-medium">Ana Sayfa</span></button>
+            <button onclick="switchTab('reports')" id="btn-reports" class="flex flex-col items-center gap-1 text-gray-400 hover:text-green-600 w-16 transition"><i class="fa-solid fa-chart-simple text-xl"></i><span class="text-[9px] font-medium">Raporlar</span></button>
+            <button onclick="switchTab('market')" id="btn-market" class="flex flex-col items-center gap-1 text-gray-400 hover:text-green-600 w-16 transition"><i class="fa-solid fa-store text-xl"></i><span class="text-[9px] font-medium">Market</span></button>
+            <button onclick="switchTab('settings')" id="btn-settings" class="flex flex-col items-center gap-1 text-gray-400 hover:text-green-600 w-16 transition"><i class="fa-solid fa-gear text-xl"></i><span class="text-[9px] font-medium">Ayarlar</span></button>
+        </div>
+
+        <button onclick="openMaintenance()" class="fixed bottom-36 right-5 w-12 h-12 bg-orange-500 text-white rounded-full shadow-lg z-[90] flex items-center justify-center text-xl active:scale-95 transition-transform hover:scale-105"><i class="fa-solid fa-screwdriver-wrench"></i></button>
+        <button onclick="startVoiceAssistant()" class="fixed bottom-20 right-5 w-14 h-14 bg-gradient-to-tr from-green-500 to-teal-400 text-white rounded-full shadow-xl shadow-green-500/40 z-[90] flex items-center justify-center text-2xl active:scale-95 transition-transform hover:scale-105"><i class="fa-solid fa-microphone"></i><div class="absolute inset-0 rounded-full animate-ping bg-green-400 opacity-20"></div></button>
+
+    </div>
+
+    <script>
+        // LOGIN LOGIC
+        function performLogin() {
+            const btn = document.getElementById('login-btn');
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i>';
+            setTimeout(() => {
+                document.getElementById('login-screen').classList.add('slide-up');
+                setTimeout(() => {
+                    document.getElementById('main-app').style.opacity = '1';
+                    // Trigger animations/charts after login
+                    runCountUps();
+                    renderChart();
+                }, 400);
+            }, 1000);
+        }
+
+        // TAB SWITCHER
+        function switchTab(tabName) {
+            ['home', 'reports', 'market', 'settings', 'profile'].forEach(t => {
+                const el = document.getElementById(`tab-${t}`); const btn = document.getElementById(`btn-${t}`);
+                if(el) el.classList.add('hidden');
+                if(btn) { btn.classList.remove('text-green-600'); btn.classList.add('text-gray-400'); }
+            });
+            const activeEl = document.getElementById(`tab-${tabName}`); if(activeEl) activeEl.classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-${tabName}`); if(activeBtn) { activeBtn.classList.add('text-green-600'); activeBtn.classList.remove('text-gray-400'); }
+            if(tabName === 'reports') renderChart(); if(tabName === 'market') updateMarketXp();
+        }
+
+        let xp = 340; const maxXp = 500;
+
+        // MODALS
+        function openDwhr() { document.getElementById('dwhr-modal').classList.remove('hidden'); }
+        function closeDwhr() { document.getElementById('dwhr-modal').classList.add('hidden'); }
+        function triggerEmergency() { document.getElementById('emergency-modal').classList.remove('hidden'); }
+        function closeEmergency() { document.getElementById('emergency-modal').classList.add('hidden'); alert("Normal sisteme dönüldü."); }
+        
+        // MAINTENANCE LOGIC (PHOTO PREVIEW)
+        function openMaintenance() { document.getElementById('maintenance-modal').classList.remove('hidden'); }
+        function closeMaintenance() { document.getElementById('maintenance-modal').classList.add('hidden'); removeImage(); }
+        
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('upload-preview');
+                    const placeholder = document.getElementById('upload-placeholder');
+                    const removeBtn = document.getElementById('remove-img-btn');
+                    preview.src = e.target.result;
+                    preview.classList.remove('hidden');
+                    placeholder.classList.add('hidden');
+                    removeBtn.classList.remove('hidden');
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function removeImage() {
+            const input = document.getElementById('maint-file');
+            const preview = document.getElementById('upload-preview');
+            const placeholder = document.getElementById('upload-placeholder');
+            const removeBtn = document.getElementById('remove-img-btn');
+            input.value = "";
+            preview.src = "";
+            preview.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+            removeBtn.classList.add('hidden');
+        }
+
+        function submitMaintenance() {
+            const desc = document.getElementById('maint-desc').value;
+            if(desc.trim() === "") { alert("Lütfen sorunu açıklayın."); return; }
+            closeMaintenance();
+            alert(`✅ Arıza talebiniz oluşturuldu!\nEkip yönlendiriliyor.`);
+        }
+
+        // MARKET & XP
+        function updateMarketXp() { document.getElementById('market-xp').innerText = xp; }
+        function updateXpUI() {
+            const xpCurrent = document.getElementById('xp-current'); const xpBar = document.getElementById('xp-bar');
+            if(xpCurrent) xpCurrent.innerText = xp; if(xpBar) xpBar.style.width = `${Math.min((xp/maxXp)*100, 100)}%`;
+        }
+        function buyItem(cost, itemName) {
+            if(xp >= cost) {
+                if(confirm(`${itemName} almak için ${cost} XP harcansın mı?`)) {
+                    xp -= cost; updateXpUI(); updateMarketXp(); alert(`Başarılı! ${itemName} satın alındı.`); runConfetti();
+                }
+            } else { alert(`Yetersiz XP! ${cost - xp} XP daha lazım.`); }
+        }
+
+        document.getElementById('eco-btn').addEventListener('click', (e) => {
+            if(xp < maxXp) {
+                xp += 50; updateXpUI();
+                const float = document.createElement('div'); float.className = 'float-xp'; float.innerText = '+50 XP';
+                document.getElementById('xp-float-container').appendChild(float); setTimeout(() => float.remove(), 1000);
+            }
+            runConfetti();
+        });
+
+        function runConfetti() {
+            for(let i=0; i<30; i++) {
+                const conf = document.createElement('div'); conf.className = 'confetti'; 
+                conf.style.left = Math.random() * 100 + 'vw'; conf.style.top = '-10px';
+                conf.style.backgroundColor = ['#22c55e', '#eab308', '#3b82f6'][Math.floor(Math.random()*3)];
+                conf.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                document.body.appendChild(conf); setTimeout(() => conf.remove(), 3000);
+            }
+        }
+
+        function toggleDarkMode() {
+            const html = document.documentElement; const circle = document.getElementById('dark-circle');
+            html.classList.toggle('dark');
+            if (html.classList.contains('dark')) { circle.style.transform = 'translateX(20px)'; }
+            else { circle.style.transform = 'translateX(0px)'; }
+        }
+        function toggleSwitch(id) {
+            const el = document.getElementById(id); const circle = el.querySelector('div');
+            if(el.classList.contains('bg-green-500')) { el.classList.remove('bg-green-500'); el.classList.add('bg-gray-200'); circle.style.left = '4px'; circle.style.right = 'auto'; } 
+            else { el.classList.add('bg-green-500'); el.classList.remove('bg-gray-200'); circle.style.right = '4px'; circle.style.left = 'auto'; }
+        }
+        function logout() { if(confirm('Çıkış?')) location.reload(); }
+
+        const tips = ["Yarın hava 11°C, kombi ayarına dikkat!", "Buzdolabını temizleyerek %5 tasarruf sağla.", "Şu an pik saat değil, makine çalıştırabilirsin."];
+        function showAiTip() {
+            const textEl = document.getElementById('ai-text');
+            textEl.innerHTML = 'Veriler analiz ediliyor<span class="dots"><span>.</span><span>.</span><span>.</span></span>';
+            setTimeout(() => { const randomTip = tips[Math.floor(Math.random() * tips.length)]; textEl.innerText = randomTip; }, 1500);
+        }
+        document.getElementById('ai-refresh').addEventListener('click', showAiTip); setTimeout(showAiTip, 1000);
+
+        function startVoiceAssistant() {
+            const overlay = document.getElementById('voice-overlay'); overlay.classList.remove('hidden');
+            const message = "Merhaba Efe. Isı geri kazanım sistemin şu an yüzde 42 verimle çalışıyor.";
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(message); utterance.lang = 'tr-TR'; utterance.rate = 1.0;
+                utterance.onend = function() { setTimeout(() => { overlay.classList.add('hidden'); }, 1000); };
+                window.speechSynthesis.speak(utterance);
+            } else { setTimeout(() => { overlay.classList.add('hidden'); }, 2000); }
+        }
+
+        // COUNTUP ANIMATION
+        function runCountUps() {
+            document.querySelectorAll('.countup').forEach(el => {
+                const target = parseFloat(el.getAttribute('data-to')); let current = 0; const inc = target / 40;
+                const timer = setInterval(() => { current += inc; if (current >= target) { el.innerText = target % 1 !== 0 ? target.toFixed(1) : target; clearInterval(timer); } else { el.innerText = target % 1 !== 0 ? current.toFixed(1) : Math.ceil(current); } }, 30);
+            });
+        }
+
+        const slider = document.getElementById('temp-slider'); 
+        const tempLabel = document.getElementById('temp-label');
+        const billEl = document.getElementById('bill-amount'); 
+        const billCard = document.getElementById('bill-card');
+        const baseBill = 580; const baseTemp = 24;
+        
+        if(slider && billEl) { 
+            slider.addEventListener('input', (e) => { 
+                const val = e.target.value; tempLabel.innerText = `${val}°C`; 
+                let diff = baseTemp - val; let newBill = baseBill - (diff * 40); billEl.innerText = newBill;
+                if(billCard) { billCard.classList.add('ring-2', 'ring-green-400'); setTimeout(() => billCard.classList.remove('ring-2', 'ring-green-400'), 300); }
+            }); 
+        }
+
+        let chartInstance = null;
+        function renderChart() {
+            if(chartInstance) return; 
+            const ctx = document.getElementById('myChart').getContext('2d');
+            let gradient = ctx.createLinearGradient(0, 0, 0, 200); gradient.addColorStop(0, 'rgba(34, 197, 94, 0.2)'); gradient.addColorStop(1, 'rgba(34, 197, 94, 0)');
+            chartInstance = new Chart(ctx, {
+                type: 'line', data: { labels: ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz'], datasets: [{ label: 'Siz (kWh)', data: [120, 115, 100, 90, 85, 75], borderColor: '#16a34a', backgroundColor: gradient, fill: true, tension: 0.4 }, { label: 'Site Ort.', data: [130, 125, 120, 110, 105, 100], borderColor: '#9ca3af', borderDash: [5, 5], pointRadius: 0, tension: 0.4 }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: true } }, scales: { y: { display: false }, x: { grid: { display: false } } } }
+            });
+        }
+    </script>
+  </body>
+</html>
